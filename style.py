@@ -142,6 +142,8 @@ button[data-variant="pills"][aria-pressed="true"]:hover{color:#fff !important}
 .rec.alt{background:#FFF9FB}
 .ava{position:relative; width:84px; height:84px; border-radius:50%; display:grid; place-items:center; font-size:2.3rem; margin-left:.4rem; background:var(--g); box-shadow:0 10px 22px rgba(224,69,123,.14); border:4px solid #fff}
 .rank{position:absolute; top:-6px; left:-8px; min-width:30px; height:30px; padding:0 .3rem; border-radius:999px; background:#C2386A; color:#fff; font-size:.82rem; font-weight:800; display:grid; place-items:center; border:2px solid #fff}
+.ava.foto{background:#fff; border-radius:18px; border:1px solid #F8BBD3}
+.ava.foto img{width:100%; height:100%; object-fit:contain; border-radius:17px}
 .top1 .rank{background:#E0457B} .top2 .rank{background:#F28AB0} .top3 .rank{background:#F7B2CB}
 .brand-tag{font-size:.72rem; font-weight:800; letter-spacing:.12em; color:var(--muted); text-transform:uppercase}
 .p-name{font-size:1.08rem; font-weight:800; line-height:1.3; margin:.1rem 0 .45rem}
