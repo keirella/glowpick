@@ -1,7 +1,3 @@
-"""Foto produk di assets/gambar_produk. Nama file = nama produk (jpg/jpeg/png/webp).
-
-Cek foto yang belum ada:  python foto.py
-"""
 import re
 from pathlib import Path
 
