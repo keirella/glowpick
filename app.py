@@ -39,12 +39,9 @@ TYPE_STYLE = {
 }
 
 WEIGHT_LABELS = {
-    "harga": {1: "Harga tidak jadi soal", 2: "Sedikit memperhatikan harga", 3: "Harga cukup penting",
-              4: "Penting, cari yang terjangkau", 5: "Wajib semurah mungkin"},
-    "rating": {1: "Rating tidak terlalu penting", 2: "Sedikit melihat rating", 3: "Rating cukup penting",
-               4: "Penting, cari yang rating tinggi", 5: "Wajib rating tertinggi"},
-    "bahan_aktif": {1: "Bahan aktif tidak terlalu penting", 2: "Sedikit melihat bahan aktif", 3: "Bahan aktif cukup penting",
-                    4: "Penting, cari bahan aktif yang pas", 5: "Wajib bahan aktif yang paling cocok"},
+    "harga": {1: "Harga murah tidak terlalu penting", 2: "Harga murah agak penting", 3: "Harga murah cukup penting", 4: "Harga murah penting", 5: "Harga murah sangat penting"},
+    "rating": {1: "Rating tinggi tidak terlalu penting", 2: "Rating tinggi agak penting", 3: "Rating tinggi cukup penting", 4: "Rating tinggi penting", 5: "Rating tinggi sangat penting"},
+    "bahan_aktif": {1: "Bahan aktif sesuai tidak terlalu penting", 2: "Bahan aktif sesuai agak penting", 3: "Bahan aktif sesuai cukup penting", 4: "Bahan aktif sesuai penting", 5: "Bahan aktif sesuai sangat penting"},
 }
 WEIGHT_QUESTIONS = [
     ("harga", "💸", "Seberapa penting harga yang terjangkau (semakin murah semakin baik) bagimu?"),
