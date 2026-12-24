@@ -140,19 +140,20 @@ button[data-variant="pills"][aria-pressed="true"]:hover{color:#fff !important}
   background:linear-gradient(90deg,var(--accent-bar,#F29AB9) 0 6px,transparent 6px)}
 .rec.top1{--accent-bar:#E0457B} .rec.top2{--accent-bar:#F28AB0} .rec.top3{--accent-bar:#F7B2CB}
 .rec.alt{background:#FFF9FB}
-.ava{position:relative; width:84px; height:84px; border-radius:50%; display:grid; place-items:center; font-size:2.3rem; margin-left:.4rem; background:var(--g); box-shadow:0 10px 22px rgba(224,69,123,.14); border:4px solid #fff}
+.ava{position:relative; width:160px; height:160px; border-radius:50%; display:grid; place-items:center; font-size:3.6rem; margin-left:.4rem; background:var(--g); box-shadow:0 10px 22px rgba(224,69,123,.14); border:4px solid #fff}
 .rank{position:absolute; top:-6px; left:-8px; min-width:30px; height:30px; padding:0 .3rem; border-radius:999px; background:#C2386A; color:#fff; font-size:.82rem; font-weight:800; display:grid; place-items:center; border:2px solid #fff}
 .ava.foto{background:#fff; border-radius:18px; border:1px solid #F8BBD3}
 .ava.foto img{width:100%; height:100%; object-fit:contain; border-radius:17px}
 .top1 .rank{background:#E0457B} .top2 .rank{background:#F28AB0} .top3 .rank{background:#F7B2CB}
-.brand-tag{font-size:.72rem; font-weight:800; letter-spacing:.12em; color:var(--muted); text-transform:uppercase}
-.p-name{font-size:1.08rem; font-weight:800; line-height:1.3; margin:.1rem 0 .45rem}
+.brand-tag{font-size:.66rem; font-weight:800; letter-spacing:.12em; color:var(--muted); text-transform:uppercase}
+.p-name{font-size:.98rem; font-weight:800; line-height:1.3; margin:.1rem 0 .45rem}
+.p-desc{font-size:.78rem; color:var(--ink); line-height:1.55; margin:0 0 .5rem}
 .mrow{display:flex; flex-wrap:wrap; gap:.4rem .9rem; margin:.15rem 0 .5rem}
-.mi{font-size:.84rem; color:var(--muted); font-weight:500} .mi b{color:var(--ink); font-weight:700}
+.mi{font-size:.76rem; color:var(--muted); font-weight:500} .mi b{color:var(--ink); font-weight:700}
 .badge{display:inline-block; padding:.12rem .55rem; border-radius:999px; font-size:.75rem; font-weight:700}
 .match0{background:#FDE4EE; color:#C2386A} .match1{background:#F3BDD3; color:#6E1F3F} .match2{background:#E0457B; color:#fff}
 .alt-badge{background:#FBDDE9; color:#B03060}
-.detail{font-size:.8rem; color:var(--muted); margin-top:.35rem; line-height:1.5}
+.detail{font-size:.73rem; color:var(--muted); margin-top:.35rem; line-height:1.5}
 .detail b{color:var(--ink)}
 .score{position:relative; text-align:center; min-width:150px}
 .ring{--p:0; width:92px; height:92px; border-radius:50%; margin:0 auto .35rem; display:grid; place-items:center;
@@ -174,12 +175,13 @@ button[data-variant="pills"][aria-pressed="true"]:hover{color:#fff !important}
 .note{background:#fff; border:1px dashed #F29AB9; border-radius:16px; padding:.7rem 1rem; color:var(--muted); font-size:.86rem; margin:.5rem 0 1rem}
 .err{background:#FFEDF4; border:1px solid #F0BAD0; border-radius:14px; padding:.7rem 1rem; color:#E0457B; font-weight:600; margin:.5rem 0}
 @media (max-width:760px){
-  .rec{grid-template-columns:1fr; text-align:left} .score{min-width:0; text-align:left} .ring{margin:0 0 .35rem}
+  .rec{grid-template-columns:1fr; text-align:left} .ava{justify-self:center} .score{min-width:0; text-align:left} .ring{margin:0 0 .35rem}
   .hero h1{font-size:1.7rem}
   .bar::after{right:auto; left:0}
 }
 /* ---------- tambahan Bab 3 ---------- */
-.rec details{margin-top:.55rem; font-size:.8rem}
+.rec details{margin-top:.55rem; font-size:.73rem}
+.rec .chip{font-size:.72rem; padding:.2rem .6rem}
 .rec details summary{cursor:pointer; font-weight:700; color:var(--ink); list-style:none}
 .rec details summary::before{content:"▸ "; color:var(--muted)} .rec details[open] summary::before{content:"▾ "}
 .rec details table{border-collapse:collapse; margin-top:.4rem; width:100%; font-size:.78rem}

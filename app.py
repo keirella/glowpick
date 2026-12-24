@@ -203,7 +203,7 @@ def stars(r, est=False) -> str:
 @st.cache_data(show_spinner=False)
 def _foto_uri(path: str, _version: float) -> str:
     img = Image.open(path).convert("RGBA")
-    img.thumbnail((300, 300))                # diperkecil agar halaman tetap ringan
+    img.thumbnail((400, 400))                # diperkecil agar halaman tetap ringan
     buf = io.BytesIO()
     img.save(buf, "PNG")
     return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
@@ -219,7 +219,47 @@ def avatar(row, rank: int) -> str:
     return f"<div class='ava' style='--g:{grad}'><div class='rank'>#{rank}</div>{emoji}</div>"
 
 
-def card_html(row, w) -> str:
+def gabung(items: list) -> str:
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " dan " + items[-1]
+
+
+def deskripsi(row, inp: dict, istilah: set) -> str:
+    """Kalimat ringkas tentang produk, disusun hanya dari data produk & pilihan pengguna."""
+    kecil = lambda t: t.lower().replace("spf", "SPF").replace("uv", "UV")
+    tekstur = str(row.tekstur_produk).strip()
+    awal = str(row.jenis_produk) + (f" bertekstur {kecil(tekstur)}" if tekstur else "")
+
+    # hanya sebut jenis kulit yang memang tertulis di data produk (encoding CBF menganggap label
+    # tanpa jenis kulit, mis. "Kusam", cocok untuk semua; itu jangan diklaim di kalimat)
+    label = str(row.jenis_kulit).lower()
+    tertulis = lambda k: "semua jenis" in label or k in label
+    kulit = [kecil(C.SKIN_OPTIONS[k]).replace(" / ", "/") for k in inp["skin"] if k in istilah and tertulis(k)]
+    masalah = [kecil(C.CONCERN_OPTIONS[k]).replace(" / ", "/") for k in inp["concern"] if k in istilah]
+    cocok = []
+    if kulit:
+        cocok.append(f"kulit {gabung(kulit)}")
+    if masalah:
+        cocok.append(f"keluhan {gabung(masalah)}")
+    kalimat = [awal + (f", sesuai dengan pilihanmu untuk {' serta '.join(cocok)}." if cocok else ".")]
+
+    bahan = str(row.bahan_aktif).strip()
+    if bahan:
+        perkiraan = "(estimasi)" in bahan
+        daftar = [b.strip() for b in bahan.replace("(estimasi)", "").split(",") if b.strip()]
+        # koma di dalam kurung jangan dipecah
+        if bahan.count("(") and any(d.count("(") != d.count(")") for d in daftar):
+            daftar = [bahan.replace("(estimasi)", "").strip()]
+        kalimat.append(f"Kandungan utamanya {gabung(daftar)}" + (" (masih perkiraan)." if perkiraan else "."))
+
+    sisa = inp["budget"] - row.harga_num
+    if sisa >= 1000:
+        kalimat.append(f"Harganya masih {rupiah(sisa)} di bawah budgetmu.")
+    elif sisa >= 0:
+        kalimat.append("Harganya pas dengan budgetmu.")
+    return " ".join(kalimat)
+
+
+def card_html(row, w, inp, istilah) -> str:
     rank = int(row.peringkat)
     cls = {1: "top1", 2: "top2", 3: "top3"}.get(rank, "")
     tags = "".join([
@@ -245,6 +285,7 @@ def card_html(row, w) -> str:
       <div>
         <div class='brand-tag'>{esc(row.brand)}</div>
         <div class='p-name'>{esc(row.nama_produk)}</div>
+        <div class='p-desc'>{esc(deskripsi(row, inp, istilah))}</div>
         <div>{tags}</div>
         <div class='mrow'>
           <span class='mi'>Harga <b>{rupiah(row.harga_num)}</b></span>
@@ -304,7 +345,9 @@ def page_results():
             Coba naikkan budget atau kurangi pilihan profil.</div>"""), unsafe_allow_html=True)
 
     show_n = min(st.session_state.get("show_n", 10), len(ranked))
-    st.markdown(h("<div class='grid'>" + "".join(card_html(r, w) for r in ranked.head(show_n).itertuples()) + "</div>"),
+    # istilah tiap produk (dipakai kalimat deskripsi; diambil dari data agar riwayat lama tetap bisa dibuka)
+    istilah = {r["no"]: cbf.product_terms(r) for _, r in df.iterrows()}
+    st.markdown(h("<div class='grid'>" + "".join(card_html(r, w, inp, istilah.get(r.no, set())) for r in ranked.head(show_n).itertuples()) + "</div>"),
                 unsafe_allow_html=True)
     if show_n < len(ranked):
         st.write("")
